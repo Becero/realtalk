@@ -6,7 +6,7 @@ import { BrowserService } from '../core/browser.service';
   selector:'rt-task-input', standalone:true, imports:[FormsModule],
   template:`
     @if (task().text) {<div class="task-text" lang="en">{{task().text}}</div>}
-    @if (task().audio) {<div class="task-text"><button class="btn secondary small" (click)="media.speak(task().audio!)">♪ Ouvir em inglês</button> <button class="btn outline small" (click)="media.speak(task().audio!,true)">♪ Ouvir devagar</button></div>}
+    @if (task().audio) {<div class="task-text audio-context"><strong>Contexto da escuta</strong><p>{{task().audioContext || "Você está ouvindo uma fala em inglês. Preste atenção ao sentido e às informações principais."}}</p><button class="btn secondary small" (click)="media.speak(task().audio!)">♪ Ouvir em inglês</button> <button class="btn outline small" (click)="media.speak(task().audio!,true)">♪ Ouvir devagar</button>@if(checked()&&!diagnostic()){<div class="audio-transcript"><strong>Transcrição</strong><p lang="en">{{task().audio}}</p></div>}@else{<p class="notice">A transcrição aparece na correção, para você conferir o que ouviu.</p>}</div>}
     @if (task().options; as options) {
       <div class="choice-list">
         @for(option of options; track $index; let i=$index) {

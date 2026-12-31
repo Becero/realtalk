@@ -1,7 +1,7 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { day, LEVEL_ORDER, Level, ProgressState, rank, Skill } from './models';
 import { LESSONS } from '../data/lessons.data';
-import { lessonAllowed, lessonPasses, levelAllowed, moduleReady } from './learning-engine';
+import { lessonAllowed, lessonPasses, levelAllowed, moduleReady, validPlacement } from './learning-engine';
 
 export const STORAGE_KEY='realtalk-course-v2';
 function read(key:string):Record<string,unknown> {
@@ -13,13 +13,14 @@ export function initialProgress():ProgressState {
   s.mastery??={};s.moduleTests??={};s.review??={};s.records??=[];s.activity??={};s.completed??={};
   if(!Number.isInteger(s.frontier)){s.frontier=s.assessment?Math.max(0,rank(s.assessment.level)):0;s.level=s.assessment?.level??'A1';}
   s.frontier=Math.min(5,Math.max(0,s.frontier));
+  if(s.assessment&&!validPlacement(s.assessment)&&!s.skipped){s.frontier=0;s.level='A1';}
   if(!LEVEL_ORDER.includes(s.level)||rank(s.level)>s.frontier)s.level=LEVEL_ORDER[s.frontier];
   return s;
 }
 @Injectable({providedIn:'root'})
 export class ProgressService {
   readonly state=signal(initialProgress());
-  readonly placed=computed(()=>!!this.state().assessment||this.state().skipped);
+  readonly placed=computed(()=>validPlacement(this.state().assessment)||this.state().skipped);
   readonly currentLessons=computed(()=>LESSONS.filter(l=>l.level===this.state().level));
   readonly masteredCount=computed(()=>Object.values(this.state().mastery).filter(m=>m.passes>=2).length);
   readonly due=computed(()=>Object.values(this.state().review).filter(e=>e.due<=Date.now()&&levelAllowed(this.state(),LESSONS.find(l=>l.id===e.lesson)?.level??'A1')));

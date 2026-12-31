@@ -10,13 +10,13 @@ export interface Lesson {
 export interface Task {
   key?: string; type: QuestionKind; skill: Skill; question: string;
   options?: string[]; correct?: number; why?: string; text?: string; context?: string;
-  audio?: string; answer?: string; variants?: string[]; words?: {w: string;i: number}[];
+  audio?: string; audioContext?: string; answer?: string; variants?: string[]; words?: {w: string;i: number}[];
   model?: string; check?: string[]; level?: Level;
 }
 export interface DiagnosticAnswer { level: Level; q: number; item?: Task; answer: string | number | null; ok: boolean; }
 export interface DiagnosticResult {
-  adaptive?: boolean; level: Level; total: number; count: number; scores: Partial<Record<Level,number>>;
-  answers: (DiagnosticAnswer | number)[]; rounds?: {level: Level;score: number;passed: boolean}[]; date?: string;
+  version?: number; adaptive?: boolean; level: Level; total: number; count: number; scores: Partial<Record<Level,number>>;
+  answers: (DiagnosticAnswer | number)[]; rounds?: {level: Level;score: number;passed: boolean;count?: number}[]; date?: string;
 }
 export interface Mastery { passes: number; attempts: number; lastScore?: number; }
 export interface ModuleTest { passed: boolean; lastScore: number; attempts: number; date: string; }
@@ -30,7 +30,7 @@ export interface ProgressState {
   skipped: boolean; frontier: number;
 }
 export interface ExerciseAnswer { picked?: number; input: string; ordered: number[]; }
-export interface AnswerRow { key: string; skill: Skill; question: string; answer: string; expected: string; why: string; ok: boolean; audio?: string; retry: boolean; }
+export interface AnswerRow { key: string; skill: Skill; question: string; answer: string; expected: string; why: string; ok: boolean; audio?: string; audioContext?: string; retry: boolean; }
 export interface StudySession {
   mode: 'lesson'|'exam'|'review'|'generated'; id: string; level: Level; stage: 'teach'|'task'|'done';
   tasks: Task[]; baseLength: number; i: number; answer: ExerciseAnswer; checked: boolean; ok?:boolean;

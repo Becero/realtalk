@@ -25,7 +25,8 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
         "8h da noite"
       ],
       "correct": 1,
-      "why": "Seven o’clock in the evening = sete da noite."
+      "why": "Seven o’clock in the evening = sete da noite.",
+      "audioContext": "Você está em uma escola de idiomas e ouve um aviso sobre a aula."
     },
     {
       "type": "write",
@@ -63,7 +64,8 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
         "A saída é às dez"
       ],
       "correct": 1,
-      "why": "Breakfast is included."
+      "why": "Breakfast is included.",
+      "audioContext": "Você chegou a um hotel e conversa com a recepção."
     },
     {
       "type": "write",
@@ -102,19 +104,20 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
         "Ainda falta o retorno da equipe de testes"
       ],
       "correct": 2,
-      "why": "Still waiting for feedback indica dependência pendente."
+      "why": "Still waiting for feedback indica dependência pendente.",
+      "audioContext": "Você está em uma reunião de acompanhamento de um projeto."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Traduza usando present perfect: “Eu trabalho aqui desde 2024.”",
+      "question": "Você começou a trabalhar aqui em 2024 e continua até hoje. Diga isso em inglês.",
       "answer": "I have worked here since 2024.",
       "variants": [
         "I have been working here since 2024",
         "I’ve worked here since 2024",
         "I’ve been working here since 2024"
       ],
-      "why": "Since liga o ponto inicial à situação atual."
+      "why": "Uma resposta natural: I have worked here since 2024."
     }
   ],
   "B2": [
@@ -142,19 +145,19 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
         "Entregar tudo imediatamente"
       ],
       "correct": 1,
-      "why": "Postpone ... until the next sprint = adiar até a próxima sprint."
+      "why": "Postpone ... until the next sprint = adiar até a próxima sprint.",
+      "audioContext": "Você acompanha uma discussão de planejamento e prazos."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Forme a frase em inglês usando second conditional: “Se eu tivesse mais tempo, estudaria inglês todos os dias.”",
+      "question": "Imagine que você tem pouco tempo. Explique: se tivesse mais tempo, estudaria inglês todos os dias.",
       "answer": "If I had more time, I would study English every day.",
       "variants": [
-        "If I had more time, I'd study English every day",
         "I would study English every day if I had more time",
-        "I'd study English every day if I had more time"
+        "If I had more time, I would study English daily"
       ],
-      "why": "If + passado simples, would + verbo base."
+      "why": "Uma resposta natural: If I had more time, I would study English every day."
     }
   ],
   "C1": [
@@ -164,11 +167,12 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
       "text": "Although the evidence is compelling, it is premature to conclude that the policy alone caused the improvement. Other factors may have contributed, and further research is warranted.",
       "question": "Qual é a posição do autor?",
       "options": [
-        "A política certamente causou a melhora",
-        "A evidência é irrelevante",
-        "A relação causal ainda não está comprovada"
+        "A evidência sustenta a hipótese, mas não isola a contribuição da política",
+        "A evidência isola a contribuição da política, embora não quantifique o efeito",
+        "A ausência de outros fatores justifica atribuir o efeito à política",
+        "A conclusão causal é forte, mas a implementação ainda precisa de investigação"
       ],
-      "correct": 2,
+      "correct": 0,
       "why": "Premature to conclude expressa cautela quanto à causalidade."
     },
     {
@@ -177,22 +181,26 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
       "audio": "Had we anticipated the downstream impact, we would have adopted a different approach from the outset.",
       "question": "O que o falante implica?",
       "options": [
-        "O impacto foi previsto e a abordagem mudou",
-        "O impacto não foi previsto; outra abordagem teria sido adotada",
-        "A abordagem será alterada amanhã"
+        "O impacto posterior não foi previsto e isso teria mudado a decisão inicial",
+        "O impacto foi previsto, mas a equipe teria mantido a decisão inicial",
+        "A equipe prevê agora um impacto e pretende alterar uma decisão futura",
+        "A abordagem inicial mudou porque a equipe antecipou o impacto"
       ],
-      "correct": 1,
-      "why": "Had we anticipated = if we had anticipated; situação contrafactual passada."
+      "correct": 0,
+      "why": "Had we anticipated = if we had anticipated; situação contrafactual passada.",
+      "audioContext": "Dois colegas avaliam uma decisão tomada anteriormente."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Reescreva com inversão condicional, começando por “Had”: If we had known the risks, we would have acted sooner.",
-      "answer": "Had we known the risks, we would have acted sooner.",
+      "question": "Em uma retrospectiva, explique que, se a equipe tivesse identificado o risco antes, teria adotado outra abordagem desde o início.",
+      "answer": "If the team had identified the risk earlier, it would have adopted a different approach from the outset.",
       "variants": [
-        "Had we known the risks, we'd have acted sooner"
+        "Had the team identified the risk earlier, it would have adopted a different approach from the outset",
+        "If the team had identified the risk earlier, they would have taken a different approach from the start",
+        "Had the team identified the risk earlier, they would have taken a different approach from the start"
       ],
-      "why": "No third conditional formal, Had + sujeito + particípio substitui If + sujeito + had."
+      "why": "Uma resposta natural: If the team had identified the risk earlier, it would have adopted a different approach from the outset."
     }
   ],
   "C2": [
@@ -202,11 +210,12 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
       "text": "The apparent efficiency gains should not be dismissed, yet they may be offset by indirect costs that the original evaluation failed to capture. The conclusion is therefore contingent on a broader definition of productivity.",
       "question": "Em que condição a conclusão se sustenta?",
       "options": [
-        "Somente se os custos indiretos forem ignorados",
-        "Depende de uma definição mais ampla de produtividade",
-        "Depende de rejeitar os ganhos de eficiência"
+        "A conclusão depende de uma noção mais abrangente de produtividade, que contabilize efeitos indiretos",
+        "A conclusão permanece válida se a eficiência direta superar a média histórica",
+        "A conclusão depende de tratar os custos indiretos como externos à produtividade",
+        "A conclusão é independente da definição de produtividade, pois os ganhos já foram observados"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": "Contingent on = dependente de uma condição."
     },
     {
@@ -215,24 +224,26 @@ export const DIAGNOSTIC_BASE: Record<Level,Task[]> = {
       "audio": "His endorsement was qualified rather than unequivocal; he supported the proposal in principle, but reserved judgment on its implementation.",
       "question": "Qual nuance está presente?",
       "options": [
-        "Apoio com ressalvas sobre a execução",
-        "Apoio incondicional",
-        "Rejeição completa"
+        "Ele concorda com o princípio, mas suspende o juízo sobre a execução",
+        "Ele endossa a execução, mas questiona o princípio da proposta",
+        "Ele aceita o princípio e a execução, embora prefira não declarar apoio",
+        "Ele rejeita o princípio, mas admite que a execução possa ser viável"
       ],
       "correct": 0,
-      "why": "Qualified endorsement indica apoio limitado ou condicionado."
+      "why": "Qualified endorsement indica apoio limitado ou condicionado.",
+      "audioContext": "Você ouve uma análise sobre a posição de um participante durante um debate."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Reformule com “were it not for”, mantendo o sentido: Without the support of the team, the project would fail.",
-      "answer": "Were it not for the support of the team, the project would fail.",
+      "question": "Em um relatório, expresse esta ressalva: os ganhos aparentes de eficiência podem ser anulados por custos indiretos que a análise original não levou em conta.",
+      "answer": "The apparent efficiency gains may be offset by indirect costs that the original analysis failed to take into account.",
       "variants": [
-        "Were it not for the team's support, the project would fail",
-        "Were it not for the support of the team the project would fail",
-        "The project would fail were it not for the support of the team"
+        "The apparent gains in efficiency may be offset by indirect costs that were not taken into account in the original analysis",
+        "The apparent efficiency gains could be offset by indirect costs that the original analysis did not account for",
+        "The apparent efficiency gains may be outweighed by indirect costs overlooked in the original analysis"
       ],
-      "why": "Were it not for é uma forma condicional formal equivalente a If it were not for."
+      "why": "Uma resposta natural: The apparent efficiency gains may be offset by indirect costs that the original analysis failed to take into account."
     }
   ]
 };
@@ -275,7 +286,8 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "Oito dólares"
       ],
       "correct": 1,
-      "why": "The sandwich is five dollars."
+      "why": "The sandwich is five dollars.",
+      "audioContext": "Você está em uma cafeteria e ouve os preços do cardápio."
     },
     {
       "type": "listen",
@@ -288,7 +300,8 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "Três"
       ],
       "correct": 0,
-      "why": "Two brothers significa dois irmãos homens."
+      "why": "Two brothers significa dois irmãos homens.",
+      "audioContext": "Você conhece alguém que está falando sobre a família."
     },
     {
       "type": "write",
@@ -350,7 +363,8 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "No aeroporto"
       ],
       "correct": 1,
-      "why": "At the machine next to the door."
+      "why": "At the machine next to the door.",
+      "audioContext": "Você está no terminal de ônibus e ouve uma orientação."
     },
     {
       "type": "listen",
@@ -363,7 +377,8 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "Ela precisa ir ao escritório"
       ],
       "correct": 2,
-      "why": "Need to go to the office indica que precisa ir ao escritório."
+      "why": "Need to go to the office indica que precisa ir ao escritório.",
+      "audioContext": "Um colega está contando sobre sua rotina de trabalho."
     },
     {
       "type": "write",
@@ -428,7 +443,8 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "Foi anexado o documento errado"
       ],
       "correct": 2,
-      "why": "Attached the wrong document = anexou o documento errado."
+      "why": "Attached the wrong document = anexou o documento errado.",
+      "audioContext": "Uma pessoa comenta sobre sua candidatura a uma vaga."
     },
     {
       "type": "listen",
@@ -441,28 +457,29 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "Voltaram antes de chegar"
       ],
       "correct": 0,
-      "why": "Explore the city instead indica a alternativa escolhida."
+      "why": "Explore the city instead indica a alternativa escolhida.",
+      "audioContext": "Um viajante está contando o que aconteceu durante o passeio."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Traduza usando present perfect: “Eu conheço Ana há cinco anos.”",
+      "question": "Conte que você conhece Ana há cinco anos.",
       "answer": "I have known Ana for five years.",
       "variants": [
-        "I've known Ana for five years"
+        "I’ve known Ana for five years"
       ],
-      "why": "Have known + for indica uma situação que continua até o presente."
+      "why": "Uma resposta natural: I have known Ana for five years."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Traduza: “Eu estava trabalhando quando você ligou.”",
+      "question": "Explique que você estava trabalhando quando a outra pessoa ligou.",
       "answer": "I was working when you called.",
       "variants": [
         "When you called I was working",
         "I was working when you phoned"
       ],
-      "why": "Past continuous para uma ação em andamento interrompida."
+      "why": "Uma resposta natural: I was working when you called."
     }
   ],
   "B2": [
@@ -503,7 +520,8 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "O problema não aconteceu"
       ],
       "correct": 1,
-      "why": "Might have indica uma hipótese sobre o passado."
+      "why": "Might have indica uma hipótese sobre o passado.",
+      "audioContext": "Uma equipe conversa sobre a investigação de um problema."
     },
     {
       "type": "listen",
@@ -516,32 +534,31 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
         "Participar das três sessões e completar a atividade posterior"
       ],
       "correct": 2,
-      "why": "Provided that estabelece uma condição."
+      "why": "Provided that estabelece uma condição.",
+      "audioContext": "Você ouve uma recomendação sobre um treinamento."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Traduza usando second conditional: “Se eu morasse perto, iria a pé para o trabalho.”",
+      "question": "Você mora longe do trabalho. Explique que, se morasse perto, iria a pé.",
       "answer": "If I lived nearby, I would walk to work.",
       "variants": [
-        "If I lived nearby, I'd walk to work",
         "I would walk to work if I lived nearby",
-        "I'd walk to work if I lived nearby",
-        "If I lived close by, I would walk to work"
+        "If I lived close by, I would walk to work",
+        "If I lived closer, I would walk to work"
       ],
-      "why": "If + passado simples, would + verbo base."
+      "why": "Uma resposta natural: If I lived nearby, I would walk to work."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Traduza usando “although”: “Embora estivesse chovendo, nós saímos.”",
-      "answer": "Although it was raining, we went out.",
+      "question": "Conte que, embora estivesse chovendo, vocês saíram e decidiram continuar o passeio.",
+      "answer": "Although it was raining, we went out and decided to continue our trip.",
       "variants": [
-        "We went out although it was raining",
-        "Although it was raining we went outside",
-        "Although it was raining we left"
+        "Even though it was raining, we went out and decided to continue our trip",
+        "We went out and decided to continue our trip even though it was raining"
       ],
-      "why": "Although introduz uma concessão."
+      "why": "Uma resposta natural: Although it was raining, we went out and decided to continue our trip."
     }
   ],
   "C1": [
@@ -551,9 +568,10 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "text": "The proposed redesign would simplify the user experience, yet it could also introduce dependencies that are difficult to maintain. A phased rollout would allow the team to evaluate those trade-offs before committing to the entire implementation.",
       "question": "Por que o autor recomenda uma implementação em fases?",
       "options": [
-        "Para avaliar os impactos e compromissos antes da implementação completa",
-        "Porque a proposta foi rejeitada",
-        "Porque a manutenção não precisa ser considerada"
+        "Para avaliar se a simplificação justifica os custos de manutenção antes de um compromisso total",
+        "Para demonstrar que as dependências já são sustentáveis",
+        "Para postergar toda avaliação de manutenção até a implementação completa",
+        "Para tornar permanente a versão inicial do redesenho"
       ],
       "correct": 0,
       "why": "A phased rollout permits evaluation before committing."
@@ -564,11 +582,12 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "text": "While the survey provides useful insights, the sample was drawn primarily from existing customers. Consequently, the findings cannot readily be generalized to prospective users without further investigation.",
       "question": "Qual limitação é levantada?",
       "options": [
-        "O questionário não foi respondido",
-        "A amostra não representa necessariamente potenciais clientes",
-        "Clientes existentes foram excluídos"
+        "As percepções coletadas são úteis, mas a amostra não permite inferir com segurança as dos futuros usuários",
+        "A amostra representa bem futuros usuários, mas não os clientes atuais",
+        "Os resultados não são úteis porque houve viés em todas as respostas",
+        "Os participantes atuais permitem generalizar os resultados sem validação adicional"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": "Sample primarily from existing customers limita a generalização."
     },
     {
@@ -577,12 +596,14 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "audio": "No sooner had the new procedure been introduced than several previously overlooked issues came to light.",
       "question": "O que aconteceu logo após introduzir o procedimento?",
       "options": [
-        "Problemas não percebidos antes apareceram",
-        "O procedimento foi imediatamente removido",
-        "Nenhum problema foi encontrado"
+        "Problemas antes ignorados se tornaram visíveis assim que o procedimento entrou em vigor",
+        "O procedimento foi introduzido após todos os problemas terem sido identificados",
+        "A introdução foi adiada por causa de problemas já conhecidos",
+        "Os problemas surgiram muito antes e foram resolvidos no lançamento"
       ],
       "correct": 0,
-      "why": "Came to light = tornou-se conhecido."
+      "why": "Came to light = tornou-se conhecido.",
+      "audioContext": "Um gerente comenta as consequências de um novo procedimento."
     },
     {
       "type": "listen",
@@ -590,34 +611,38 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "audio": "The evidence warrants a cautious response, rather than an outright rejection of the proposal.",
       "question": "Que postura o falante recomenda?",
       "options": [
-        "Rejeitar definitivamente",
-        "Aprovar sem ressalvas",
-        "Responder com cautela, sem rejeitar de imediato"
+        "A evidência pede prudência, mas não constitui motivo suficiente para rejeitar de imediato",
+        "A evidência fundamenta aprovação provisória sem necessidade de cautela",
+        "A evidência é insuficiente até mesmo para considerar a proposta",
+        "A evidência permite uma rejeição imediata, embora não definitiva"
       ],
-      "correct": 2,
-      "why": "Rather than an outright rejection contrapõe uma rejeição total."
+      "correct": 0,
+      "why": "Rather than an outright rejection contrapõe uma rejeição total.",
+      "audioContext": "Um participante analisa uma proposta em uma reunião."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Reescreva começando por “Not only”: She identified the problem and proposed a solution.",
-      "answer": "Not only did she identify the problem, but she also proposed a solution.",
+      "question": "Escreva uma frase formal: a proposta não só reduziria os custos, como também facilitaria a manutenção.",
+      "answer": "Not only would the proposal reduce costs, but it would also make maintenance easier.",
       "variants": [
-        "Not only did she identify the problem but she also proposed a solution",
-        "Not only did she identify the problem, but also proposed a solution"
+        "The proposal would not only reduce costs but also make maintenance easier",
+        "Not only would the proposal reduce costs but it would also simplify maintenance",
+        "The proposal would not only cut costs but also simplify maintenance"
       ],
-      "why": "Not only no início provoca inversão com did."
+      "why": "Uma resposta natural: Not only would the proposal reduce costs, but it would also make maintenance easier."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Reescreva começando por “Had”: If I had received the message, I would have replied.",
-      "answer": "Had I received the message, I would have replied.",
+      "question": "Explique educadamente que, embora os resultados sejam promissores, ainda não há evidências suficientes para tirar uma conclusão definitiva.",
+      "answer": "Although the results are promising, there is still insufficient evidence to draw a definitive conclusion.",
       "variants": [
-        "Had I received the message I'd have replied",
-        "Had I received the message I would have responded"
+        "While the results are promising, there is still not enough evidence to draw a definitive conclusion",
+        "Although the results are promising, there is still not enough evidence to draw a definitive conclusion",
+        "Despite the promising results, there is still insufficient evidence to draw a definitive conclusion"
       ],
-      "why": "Had + sujeito + particípio é a inversão formal da condição passada."
+      "why": "Uma resposta natural: Although the results are promising, there is still insufficient evidence to draw a definitive conclusion."
     }
   ],
   "C2": [
@@ -627,9 +652,10 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "text": "The apparent consensus was somewhat misleading: while participants endorsed the general objective, their understanding of the practical implications differed markedly. The agreement was therefore more fragile than it initially appeared.",
       "question": "Qual nuance o autor destaca?",
       "options": [
-        "A concordância superficial ocultava diferenças importantes",
-        "Todos tinham exatamente a mesma interpretação",
-        "O objetivo comum foi rejeitado"
+        "O acordo sobre o objetivo ocultava divergências nas implicações práticas",
+        "O acordo sobre as implicações ocultava divergências quanto ao objetivo",
+        "O objetivo compartilhado eliminou as diferenças práticas",
+        "A fragilidade derivava da rejeição do objetivo por parte da maioria"
       ],
       "correct": 0,
       "why": "Somewhat misleading e differed markedly indicam aparente consenso com divergências."
@@ -640,11 +666,12 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "text": "The claim that the reform was universally beneficial is untenable without distinguishing between aggregate outcomes and their distribution. An overall improvement can coexist with considerable losses for particular groups.",
       "question": "Qual é o argumento central?",
       "options": [
-        "Uma melhora geral garante benefício individual",
-        "Os resultados agregados podem ocultar prejuízos específicos",
-        "A reforma necessariamente prejudicou todos"
+        "Uma melhora agregada pode coexistir com perdas distribuídas de maneira desigual",
+        "A melhora agregada evidencia que a distribuição dos benefícios é uniforme",
+        "As perdas individuais invalidam qualquer medida de melhora agregada",
+        "A distribuição dos ganhos é irrelevante para uma alegação de benefício universal"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": "Aggregate outcomes podem coexistir com perdas para determinados grupos."
     },
     {
@@ -653,12 +680,14 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "audio": "The recommendation is tenable insofar as the assumptions regarding long-term demand prove accurate.",
       "question": "Qual ressalva foi feita?",
       "options": [
-        "A recomendação depende da precisão das hipóteses sobre demanda futura",
-        "As hipóteses não têm importância",
-        "A recomendação é incondicional"
+        "A validade da recomendação está condicionada à confirmação das projeções de longo prazo",
+        "A recomendação valida as projeções de longo prazo, independentemente da demanda",
+        "A recomendação é válida mesmo que as hipóteses de longo prazo não se confirmem",
+        "As projeções têm validade se a recomendação for implementada no curto prazo"
       ],
       "correct": 0,
-      "why": "Insofar as limita a validade à condição apresentada."
+      "why": "Insofar as limita a validade à condição apresentada.",
+      "audioContext": "Um analista discute a validade de uma recomendação."
     },
     {
       "type": "listen",
@@ -666,32 +695,38 @@ export const DIAGNOSTIC_EXTRA: Record<Level,Task[]> = {
       "audio": "Her remarks were deliberately understated, yet the implications were far from trivial.",
       "question": "Qual é o sentido mais preciso?",
       "options": [
-        "Os comentários foram exagerados e irrelevantes",
-        "A fala foi discreta, mas tinha consequências importantes",
-        "As consequências foram completamente insignificantes"
+        "A formulação discreta ocultava consequências relevantes, não triviais",
+        "A discrição resultava da insignificância das consequências",
+        "A importância das consequências exigiu uma formulação enfática",
+        "A fala foi modesta porque as consequências eram apenas hipotéticas"
       ],
-      "correct": 1,
-      "why": "Understated = comedida; far from trivial = nada insignificante."
+      "correct": 0,
+      "why": "Understated = comedida; far from trivial = nada insignificante.",
+      "audioContext": "Um comentarista interpreta declarações feitas em uma reunião."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Reformule com “Were it not for”: Without the additional funding, the research would be impossible.",
-      "answer": "Were it not for the additional funding, the research would be impossible.",
+      "question": "Expresse em inglês formal: a recomendação só é defensável na medida em que as hipóteses sobre a demanda de longo prazo se mostrem corretas.",
+      "answer": "The recommendation is only defensible insofar as the assumptions about long-term demand prove accurate.",
       "variants": [
-        "The research would be impossible were it not for the additional funding"
+        "The recommendation is defensible only to the extent that the assumptions about long-term demand prove accurate",
+        "The recommendation is only tenable insofar as the assumptions regarding long-term demand prove accurate",
+        "The recommendation is only justified if the assumptions about long-term demand prove to be accurate"
       ],
-      "why": "Were it not for expressa uma condição hipotética formal."
+      "why": "Uma resposta natural: The recommendation is only defensible insofar as the assumptions about long-term demand prove accurate."
     },
     {
       "type": "write",
       "skill": "Produção escrita",
-      "question": "Reescreva iniciando por “Under no circumstances”: You should not disclose the confidential information under any circumstances.",
-      "answer": "Under no circumstances should you disclose the confidential information.",
+      "question": "Escreva uma ressalva para um parecer: uma melhora no resultado agregado não implica necessariamente uma distribuição mais equitativa dos benefícios.",
+      "answer": "An improvement in the aggregate outcome does not necessarily imply a more equitable distribution of benefits.",
       "variants": [
-        "Under no circumstances should you disclose confidential information"
+        "An improvement in aggregate outcomes does not necessarily imply a more equitable distribution of benefits",
+        "An improvement in overall outcomes does not necessarily mean that the benefits are distributed more equitably",
+        "An improvement in the aggregate result does not necessarily entail a fairer distribution of benefits"
       ],
-      "why": "A expressão negativa inicial exige inversão de should com o sujeito; comunica proibição absoluta."
+      "why": "Uma resposta natural: An improvement in the aggregate outcome does not necessarily imply a more equitable distribution of benefits."
     }
   ]
 };

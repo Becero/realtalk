@@ -23,7 +23,7 @@ export class StudyService {
   check():void{
     const s=this.session(),t=this.task();if(!s||!t||s.checked||!isAnswered(t,s.answer))return;
     if(t.type==='free'){this.advance();return}
-    const key=t.key??'task-'+s.i,row:AnswerRow={key,skill:t.skill,question:t.question,answer:submittedAnswer(t,s.answer),expected:correctAnswer(t),why:t.why??'',ok:objectiveCorrect(t,s.answer),audio:t.audio,retry:s.i>=s.baseLength};
+    const key=t.key??'task-'+s.i,row:AnswerRow={key,skill:t.skill,question:t.question,answer:submittedAnswer(t,s.answer),expected:correctAnswer(t),why:t.why??'',ok:objectiveCorrect(t,s.answer),audio:t.audio,audioContext:t.audioContext,retry:s.i>=s.baseLength};
     const next:StudySession={...s,rows:[...s.rows,row],firsts:row.retry?s.firsts:[...s.firsts,row],fixed:row.retry&&row.ok?{...s.fixed,[key]:true}:s.fixed,checked:true,ok:row.ok};
     if(!row.ok&&!row.retry&&s.mode!=='exam'&&!s.retry.includes(key)){next.retry=[...s.retry,key];next.tasks=[...s.tasks,{...t}]}
     this.progress.update(p=>{p.records.push({skill:t.skill,ok:row.ok,at:Date.now()});if(!row.ok){p.review[key]={task:{...t,key},lesson:LESSONS.find(l=>key.startsWith(l.id+'-'))?.id??s.id,box:0,due:Date.now()}}else if(p.review[key]){const r=p.review[key];r.box++;r.due=Date.now()+Math.pow(2,Math.min(r.box,4))*86400000;if(r.box>=4)delete p.review[key]}});

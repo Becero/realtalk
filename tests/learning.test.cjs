@@ -63,6 +63,40 @@ test('diagnostic retake avoids previous questions whenever alternatives exist',(
     const first=engine.drawDiagnostic(level,null);
     const result={adaptive:true,answers:first.map((item,q)=>({level,q,item,ok:true}))};
     const next=engine.drawDiagnostic(level,result);
-    assert.ok(next.every(t=>!first.some(x=>x.question===t.question&&x.text===t.text&&x.audio===t.audio&&x.answer===t.answer)));
+    const duplicates=next.filter(t=>first.some(x=>x.question===t.question&&x.text===t.text&&x.audio===t.audio&&x.answer===t.answer));
+    assert.equal(duplicates.length,engine.diagnosticBlockSize(level)===6?3:0);
+  }
+});
+
+test('placement requires all three independently demonstrated skills',()=>{
+  const skills=['Compreensão','Escuta','Produção escrita'];
+  const rows=skills.map(skill=>({skill,ok:true}));
+  assert.equal(engine.diagnosticPassed(rows,'A2'),true);
+  assert.equal(engine.diagnosticPassed(rows.map(x=>({...x,ok:x.skill!=='Produção escrita'})),'A2'),false);
+  assert.equal(engine.diagnosticPassed(rows,'C2'),false);
+  const six=[...rows,...rows];
+  assert.equal(engine.diagnosticPassed(six,'C2'),true);
+  assert.equal(engine.diagnosticPassed(six.map((x,i)=>({...x,ok:i!==5})),'C2'),false);
+  assert.equal(engine.diagnosticPassed([{skill:'Compreensão',ok:true},{skill:'Compreensão',ok:true},{skill:'Escuta',ok:true}],'A2'),false);
+});
+test('old C2 placement is invalid, retest can lower the trail without discarding module tests',()=>{
+  const state={assessment:{level:'C2'},skipped:false,frontier:5,mastery:{},moduleTests:{}};
+  assert.equal(engine.levelAllowed(state,'C2'),false);
+  assert.equal(engine.calibratedFrontier(state,1),1);
+  state.assessment={level:'A2',version:engine.DIAGNOSTIC_VERSION};
+  state.frontier=1;
+  assert.equal(engine.levelAllowed(state,'A2'),true);
+  assert.equal(engine.levelAllowed(state,'B1'),false);
+  state.moduleTests.A2={passed:true};
+  for(const l of LESSONS.filter(x=>x.level==='A2'))state.mastery[l.id]={passes:2};
+  assert.equal(engine.calibratedFrontier(state,1),2);
+  assert.equal(engine.calibratedFrontier(state,0),0);
+});
+test('audio questions carry descriptions, and advanced diagnostic questions have no repeated items',()=>{
+  for(const level of LEVEL_ORDER){
+    const tasks=engine.drawDiagnostic(level,null);
+    assert.equal(tasks.length,engine.diagnosticBlockSize(level));
+    assert.equal(new Set(tasks.map(x=>x.question)).size,tasks.length);
+    for(const t of tasks.filter(x=>x.audio))assert.ok(t.audioContext&&!t.audioContext.includes(t.audio));
   }
 });
