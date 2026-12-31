@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS", "moduleResolution": "node",
+    "outDir": ".test-build", "rootDir": "src/app", "types": []
+  },
+  "include": ["src/app/core/models.ts", "src/app/core/learning-engine.ts", "src/app/data/*.ts"]
+}
